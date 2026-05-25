@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Searching</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../materi.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../materi.html">← Kembali ke Materi</a><h1>Searching</h1><section class="box"><h2>Searching / Pencarian</h2><p><b>Searching</b> adalah proses mencari data tertentu dalam kumpulan data seperti list atau array. Tujuannya untuk mengetahui apakah data ada dan di posisi index berapa data tersebut ditemukan.</p><h3>Linear Search</h3><p><b>Linear Search</b> atau <i>Sequential Search</i> mencari data dengan membandingkan satu per satu dari elemen pertama sampai elemen terakhir. Metode ini bisa digunakan pada data yang belum terurut.</p><pre><code>data = [1, 7, 11, 23, 39, 43, 56]
+cari = 10
+found = False
+
+for i in range(len(data)):
+    if data[i] == cari:
+        found = True
+        posisi = i
+
+if found:
+    print(&#x27;Data ditemukan&#x27;)
+    print(&#x27;Posisi index:&#x27;, posisi)
+else:
+    print(&#x27;Data tidak ditemukan&#x27;)</code></pre><h3>Ordered Sequential Search</h3><p>Pencarian ini digunakan ketika data sudah terurut. Jika data yang dicek sudah lebih besar dari data yang dicari, proses bisa dihentikan karena data tidak mungkin ditemukan setelah posisi tersebut.</p><pre><code>def orderedSequential(listdata, cari):
+    ind = 0
+    found = False
+    stop = False
+    while ind &lt; len(listdata) and not found and not stop:
+        if cari == listdata[ind]:
+            found = True
+        else:
+            if listdata[ind] &gt; cari:
+                stop = True
+            else:
+                ind += 1
+    return found
+
+listdata = [3, 6, 7, 9, 12, 40]
+print(orderedSequential(listdata, 11))</code></pre><h3>Binary Search</h3><p><b>Binary Search</b> adalah pencarian dengan cara membagi data menjadi dua bagian secara berulang. Syaratnya data harus sudah terurut.</p><pre><code>def binarySearch(data, target):
+    kiri = 0
+    kanan = len(data) - 1
+    while kiri &lt;= kanan:
+        tengah = (kiri + kanan) // 2
+        if data[tengah] == target:
+            return tengah
+        elif data[tengah] &lt; target:
+            kiri = tengah + 1
+        else:
+            kanan = tengah - 1
+    return -1
+
+angka = [2, 4, 6, 8, 10, 12]
+print(binarySearch(angka, 8))</code></pre></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

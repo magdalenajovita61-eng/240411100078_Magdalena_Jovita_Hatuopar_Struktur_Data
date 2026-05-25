@@ -1,0 +1,305 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tugas Hashing</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../tugas.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../tugas.html">← Kembali ke Tugas</a><h1>Tugas Hashing</h1><section class="box"><div># File 1 — Hashing<br><br>Notebook ini berisi implementasi hashing sesuai tugas:<br><br>1. **Close Address / Chaining** dengan CRUD: Create, Read/Search, Update, Delete.<br>2. **Open Address** dengan 2 fungsi hash: hash biasa dan Mid Square Method.<br>3. CRUD menggunakan **Linear Probing** dan **Quadratic Probing**.<br>4. Contoh **Load Factor &lt; 1** dan contoh tabel penuh.<br><br>Referensi utama: GeeksforGeeks — Hashing with Chaining.</div></section><section class="box"><div>## 1. Close Address / Chaining<br><br>Close Address atau Chaining adalah metode hashing yang menangani collision dengan cara menyimpan beberapa data dalam satu index tabel menggunakan list atau linked list.<br><br>Jika dua key memiliki hasil hash yang sama, maka keduanya tetap disimpan pada index tersebut dalam bentuk rantai.</div></section><section class="box"><pre><code>class HashTableChaining:
+    def __init__(self, size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+
+    def hash_function(self, key):
+        return key % self.size
+
+    def create(self, key, value):
+        index = self.hash_function(key)
+        for item in self.table[index]:
+            if item[0] == key:
+                print(f&quot;Key {key} sudah ada. Gunakan update untuk mengganti data.&quot;)
+                return
+        self.table[index].append([key, value])
+        print(f&quot;Data berhasil ditambahkan: key={key}, value={value}&quot;)
+
+    def read(self, key):
+        index = self.hash_function(key)
+        for item in self.table[index]:
+            if item[0] == key:
+                return item[1]
+        return None
+
+    def update(self, key, new_value):
+        index = self.hash_function(key)
+        for item in self.table[index]:
+            if item[0] == key:
+                old_value = item[1]
+                item[1] = new_value
+                print(f&quot;Data key {key} berhasil diupdate dari {old_value} menjadi {new_value}&quot;)
+                return
+        print(f&quot;Key {key} tidak ditemukan.&quot;)
+
+    def delete(self, key):
+        index = self.hash_function(key)
+        for item in self.table[index]:
+            if item[0] == key:
+                self.table[index].remove(item)
+                print(f&quot;Data dengan key {key} berhasil dihapus.&quot;)
+                return
+        print(f&quot;Key {key} tidak ditemukan.&quot;)
+
+    def display(self):
+        for i in range(self.size):
+            print(f&quot;Index {i}: {self.table[i]}&quot;)</code></pre></section><section class="box"><pre><code># Contoh penggunaan Close Address / Chaining
+hash_chain = HashTableChaining(7)
+
+hash_chain.create(10, &quot;Andi&quot;)
+hash_chain.create(20, &quot;Budi&quot;)
+hash_chain.create(15, &quot;Citra&quot;)
+hash_chain.create(7, &quot;Dina&quot;)
+hash_chain.create(14, &quot;Eka&quot;)
+
+print(&quot;Isi tabel hashing:&quot;)
+hash_chain.display()
+
+print(&quot;Mencari key 20:&quot;, hash_chain.read(20))
+
+hash_chain.update(20, &quot;Budi Santoso&quot;)
+print(&quot;Setelah update:&quot;)
+hash_chain.display()
+
+hash_chain.delete(15)
+print(&quot;Setelah delete:&quot;)
+hash_chain.display()</code></pre></section><section class="box"><div>## 2. Open Address<br><br>Open Address adalah metode hashing yang menyimpan semua data langsung di dalam tabel. Jika terjadi collision, maka sistem mencari slot kosong lain menggunakan teknik probing.<br><br>Pada notebook ini digunakan dua teknik probing:<br><br>1. **Linear Probing**<br>2. **Quadratic Probing**<br><br>Rumus load factor:<br><br>```text<br>Load Factor = jumlah data / ukuran tabel<br>```<br><br>Syarat yang diminta: **Load Factor &lt; 1**, artinya jumlah data harus lebih kecil dari ukuran tabel.</div></section><section class="box"><div>## Fungsi Hash Biasa dan Mid Square Method</div></section><section class="box"><pre><code>def hash_biasa(key, size):
+    return key % size
+
+
+def mid_square_hash(key, size):
+    square = key * key
+    square_str = str(square)
+
+    mid = len(square_str) // 2
+
+    if len(square_str) &gt;= 2:
+        mid_digits = square_str[max(0, mid - 1): mid + 1]
+    else:
+        mid_digits = square_str
+
+    return int(mid_digits) % size
+
+
+# Contoh fungsi hash
+print(&quot;Hash biasa key 25 ukuran tabel 10:&quot;, hash_biasa(25, 10))
+print(&quot;Mid Square key 25 ukuran tabel 10:&quot;, mid_square_hash(25, 10))</code></pre></section><section class="box"><div>## 2A. Open Address dengan Linear Probing</div></section><section class="box"><pre><code>class LinearProbingHashTable:
+    def __init__(self, size, method=&quot;biasa&quot;):
+        self.size = size
+        self.table = [None] * size
+        self.count = 0
+        self.method = method
+
+    def hash_function(self, key):
+        if self.method == &quot;mid_square&quot;:
+            return mid_square_hash(key, self.size)
+        return hash_biasa(key, self.size)
+
+    def load_factor(self):
+        return self.count / self.size
+
+    def create(self, key, value):
+        if self.count == self.size:
+            print(&quot;Tabel penuh, data tidak bisa ditambahkan.&quot;)
+            return
+
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i) % self.size
+
+            if self.table[new_index] is None or self.table[new_index] == &quot;DELETED&quot;:
+                self.table[new_index] = [key, value]
+                self.count += 1
+                print(f&quot;Data berhasil ditambahkan di index {new_index}&quot;)
+                return
+
+            if self.table[new_index][0] == key:
+                print(&quot;Key sudah ada. Gunakan update untuk mengganti data.&quot;)
+                return
+
+    def read(self, key):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i) % self.size
+
+            if self.table[new_index] is None:
+                return None
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                return self.table[new_index][1]
+
+        return None
+
+    def update(self, key, new_value):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i) % self.size
+
+            if self.table[new_index] is None:
+                print(&quot;Key tidak ditemukan.&quot;)
+                return
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                old_value = self.table[new_index][1]
+                self.table[new_index][1] = new_value
+                print(f&quot;Data key {key} berhasil diupdate dari {old_value} menjadi {new_value}&quot;)
+                return
+
+        print(&quot;Key tidak ditemukan.&quot;)
+
+    def delete(self, key):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i) % self.size
+
+            if self.table[new_index] is None:
+                print(&quot;Key tidak ditemukan.&quot;)
+                return
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                self.table[new_index] = &quot;DELETED&quot;
+                self.count -= 1
+                print(f&quot;Data key {key} berhasil dihapus.&quot;)
+                return
+
+        print(&quot;Key tidak ditemukan.&quot;)
+
+    def display(self):
+        for i in range(self.size):
+            print(f&quot;Index {i}: {self.table[i]}&quot;)</code></pre></section><section class="box"><pre><code># Contoh Linear Probing dengan hash biasa
+linear = LinearProbingHashTable(7, method=&quot;biasa&quot;)
+
+linear.create(10, &quot;A&quot;)
+linear.create(17, &quot;B&quot;)
+linear.create(24, &quot;C&quot;)
+linear.create(5, &quot;D&quot;)
+
+print(&quot;Isi tabel Linear Probing:&quot;)
+linear.display()
+print(&quot;Load Factor:&quot;, linear.load_factor())
+
+print(&quot;Cari key 17:&quot;, linear.read(17))
+linear.update(17, &quot;B Baru&quot;)
+linear.delete(24)
+
+print(&quot;Setelah update dan delete:&quot;)
+linear.display()</code></pre></section><section class="box"><div>## 2B. Open Address dengan Quadratic Probing</div></section><section class="box"><pre><code>class QuadraticProbingHashTable:
+    def __init__(self, size, method=&quot;biasa&quot;):
+        self.size = size
+        self.table = [None] * size
+        self.count = 0
+        self.method = method
+
+    def hash_function(self, key):
+        if self.method == &quot;mid_square&quot;:
+            return mid_square_hash(key, self.size)
+        return hash_biasa(key, self.size)
+
+    def load_factor(self):
+        return self.count / self.size
+
+    def create(self, key, value):
+        if self.count == self.size:
+            print(&quot;Tabel penuh, data tidak bisa ditambahkan.&quot;)
+            return
+
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i * i) % self.size
+
+            if self.table[new_index] is None or self.table[new_index] == &quot;DELETED&quot;:
+                self.table[new_index] = [key, value]
+                self.count += 1
+                print(f&quot;Data berhasil ditambahkan di index {new_index}&quot;)
+                return
+
+            if self.table[new_index][0] == key:
+                print(&quot;Key sudah ada. Gunakan update untuk mengganti data.&quot;)
+                return
+
+        print(&quot;Tidak menemukan slot kosong.&quot;)
+
+    def read(self, key):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i * i) % self.size
+
+            if self.table[new_index] is None:
+                return None
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                return self.table[new_index][1]
+
+        return None
+
+    def update(self, key, new_value):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i * i) % self.size
+
+            if self.table[new_index] is None:
+                print(&quot;Key tidak ditemukan.&quot;)
+                return
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                old_value = self.table[new_index][1]
+                self.table[new_index][1] = new_value
+                print(f&quot;Data key {key} berhasil diupdate dari {old_value} menjadi {new_value}&quot;)
+                return
+
+        print(&quot;Key tidak ditemukan.&quot;)
+
+    def delete(self, key):
+        index = self.hash_function(key)
+
+        for i in range(self.size):
+            new_index = (index + i * i) % self.size
+
+            if self.table[new_index] is None:
+                print(&quot;Key tidak ditemukan.&quot;)
+                return
+
+            if self.table[new_index] != &quot;DELETED&quot; and self.table[new_index][0] == key:
+                self.table[new_index] = &quot;DELETED&quot;
+                self.count -= 1
+                print(f&quot;Data key {key} berhasil dihapus.&quot;)
+                return
+
+        print(&quot;Key tidak ditemukan.&quot;)
+
+    def display(self):
+        for i in range(self.size):
+            print(f&quot;Index {i}: {self.table[i]}&quot;)</code></pre></section><section class="box"><pre><code># Contoh Quadratic Probing dengan Mid Square Method
+quadratic = QuadraticProbingHashTable(7, method=&quot;mid_square&quot;)
+
+quadratic.create(12, &quot;Data 12&quot;)
+quadratic.create(23, &quot;Data 23&quot;)
+quadratic.create(34, &quot;Data 34&quot;)
+quadratic.create(45, &quot;Data 45&quot;)
+
+print(&quot;Isi tabel Quadratic Probing:&quot;)
+quadratic.display()
+print(&quot;Load Factor:&quot;, quadratic.load_factor())
+
+print(&quot;Cari key 23:&quot;, quadratic.read(23))
+quadratic.update(23, &quot;Data 23 Baru&quot;)
+quadratic.delete(34)
+
+print(&quot;Setelah update dan delete:&quot;)
+quadratic.display()</code></pre></section><section class="box"><div>## Contoh Tabel Penuh<br><br>Contoh berikut menunjukkan kondisi ketika semua slot dalam tabel sudah terisi.</div></section><section class="box"><pre><code>penuh = LinearProbingHashTable(3, method=&quot;biasa&quot;)
+
+penuh.create(1, &quot;A&quot;)
+penuh.create(2, &quot;B&quot;)
+penuh.create(3, &quot;C&quot;)
+penuh.create(4, &quot;D&quot;)
+
+print(&quot;Isi tabel penuh:&quot;)
+penuh.display()
+print(&quot;Load Factor:&quot;, penuh.load_factor())</code></pre></section><section class="box"><div>## Kesimpulan File 1<br><br>1. Chaining menyelesaikan collision dengan menyimpan beberapa data pada index yang sama menggunakan list.<br>2. Open Address menyelesaikan collision dengan mencari slot kosong lain di dalam tabel.<br>3. Linear Probing mencari slot kosong secara berurutan.<br>4. Quadratic Probing mencari slot kosong dengan pola kuadrat.<br>5. Mid Square Method membuat hash dengan cara mengkuadratkan key, lalu mengambil digit tengahnya.</div></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

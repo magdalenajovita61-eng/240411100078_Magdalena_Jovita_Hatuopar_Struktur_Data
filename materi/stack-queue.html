@@ -1,0 +1,38 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stack and Queue</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../materi.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../materi.html">← Kembali ke Materi</a><h1>Stack and Queue</h1>
+<section class="box"><h2>Stack</h2><p><b>Stack</b> adalah struktur data berbentuk tumpukan yang menggunakan prinsip <b>LIFO</b> atau <i>Last In First Out</i>. Artinya, data yang terakhir dimasukkan akan menjadi data pertama yang keluar. Contohnya seperti tumpukan buku, buku yang terakhir diletakkan di atas akan diambil terlebih dahulu.</p><h3>Operasi pada Stack</h3><ul><li><b>Push</b>: menambahkan data baru ke posisi paling atas.</li><li><b>Pop</b>: menghapus data yang berada di posisi paling atas.</li><li><b>Peek</b>: melihat data paling atas tanpa menghapusnya.</li><li><b>IsEmpty</b>: mengecek apakah stack kosong.</li><li><b>Size</b>: mengetahui jumlah data di dalam stack.</li></ul><pre><code>stack = []
+stack.append(&#x27;B&#x27;)
+stack.append(&#x27;I&#x27;)
+stack.append(&#x27;L&#x27;)
+stack.append(&#x27;A&#x27;)
+print(&#x27;Stack:&#x27;, stack)
+
+pop = stack.pop()
+print(&#x27;Pop:&#x27;, pop)
+print(&#x27;Peek:&#x27;, stack[-1])
+print(&#x27;IsEmpty:&#x27;, not stack)
+print(&#x27;Size:&#x27;, len(stack))</code></pre><p>Program di atas menunjukkan proses dasar stack. Data dimasukkan menggunakan <code>append()</code>, lalu data paling atas dihapus menggunakan <code>pop()</code>.</p></section><section class="box"><h2>Queue</h2><p><b>Queue</b> adalah struktur data antrian yang menggunakan prinsip <b>FIFO</b> atau <i>First In First Out</i>. Data yang pertama masuk akan menjadi data pertama yang keluar. Contohnya seperti antrian kasir.</p><h3>Operasi pada Queue</h3><ul><li><b>Enqueue</b>: menambahkan data ke bagian belakang antrian.</li><li><b>Dequeue</b>: mengambil atau menghapus data dari bagian depan antrian.</li><li><b>IsEmpty</b>: mengecek apakah queue kosong.</li><li><b>Size</b>: menghitung jumlah data dalam queue.</li></ul><pre><code>queue = []
+
+def enqueue(data):
+    queue.append(data)
+
+def dequeue():
+    if len(queue) == 0:
+        return &#x27;Queue kosong&#x27;
+    return queue.pop(0)
+
+enqueue(10)
+enqueue(20)
+enqueue(30)
+print(&#x27;Queue:&#x27;, queue)
+print(&#x27;Dequeue:&#x27;, dequeue())
+print(&#x27;Queue setelah dequeue:&#x27;, queue)</code></pre></section><section class="box"><h2>Deque</h2><p><b>Deque</b> atau <i>double ended queue</i> adalah antrian yang dapat menambah dan menghapus data dari dua sisi, yaitu depan dan belakang.</p><pre><code>from collections import deque
+
+dq = deque()
+dq.append(10)
+dq.append(20)
+dq.appendleft(5)
+print(dq)
+
+dq.popleft()
+dq.pop()
+print(dq)</code></pre></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infix, Prefix &amp; Postfix</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../materi.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../materi.html">← Kembali ke Materi</a><h1>Infix, Prefix &amp; Postfix</h1><section class="box"><h2>Infix, Prefix, dan Postfix</h2><p>Materi ini membahas bentuk penulisan ekspresi matematika berdasarkan posisi operator dan operand.</p><h3>Infix</h3><p><b>Infix</b> adalah bentuk penulisan ekspresi ketika operator berada di antara operand. Bentuk ini paling sering digunakan dalam perhitungan biasa.</p><p>Contoh: <code>A - B * C + D * E / F</code></p><h3>Prefix</h3><p><b>Prefix</b> adalah bentuk penulisan ekspresi ketika operator berada di depan operand.</p><p>Contoh dari ekspresi infix <code>A - B * C + D * E / F</code> dapat diubah menjadi prefix: <code>+-A*BC/*DEF</code>.</p><h3>Postfix</h3><p><b>Postfix</b> adalah bentuk penulisan ekspresi ketika operator berada di belakang operand.</p><p>Contoh postfix: <code>ABC*-DE*F/+</code>.</p><h3>Konversi Infix ke Postfix dengan Stack</h3><ol><li>Jika token adalah operand, masukkan ke output.</li><li>Jika token adalah kurung buka, masukkan ke stack.</li><li>Jika token adalah kurung tutup, keluarkan operator sampai bertemu kurung buka.</li><li>Jika token adalah operator, bandingkan prioritas operator dengan operator di stack.</li><li>Operator yang tersisa di stack dipindahkan ke output.</li></ol><pre><code>def prec(c):
+    if c == &#x27;^&#x27;:
+        return 3
+    elif c == &#x27;/&#x27; or c == &#x27;*&#x27;:
+        return 2
+    elif c == &#x27;+&#x27; or c == &#x27;-&#x27;:
+        return 1
+    else:
+        return -1
+
+def infixToPostfix(s):
+    st = []
+    res = []
+    for c in s:
+        if c.isalnum():
+            res.append(c)
+        elif c == &#x27;(&#x27;:
+            st.append(c)
+        elif c == &#x27;)&#x27;:
+            while st and st[-1] != &#x27;(&#x27;:
+                res.append(st.pop())
+            st.pop()
+        else:
+            while st and st[-1] != &#x27;(&#x27; and prec(st[-1]) &gt;= prec(c):
+                res.append(st.pop())
+            st.append(c)
+    while st:
+        res.append(st.pop())
+    return &#x27;&#x27;.join(res)
+
+print(infixToPostfix(&#x27;a*(b+c)/d&#x27;))</code></pre><p>Kode tersebut menggunakan stack untuk menyimpan operator sementara sampai urutan postfix terbentuk.</p></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

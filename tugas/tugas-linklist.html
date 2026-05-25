@@ -1,0 +1,188 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tugas LinkList</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../tugas.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../tugas.html">← Kembali ke Tugas</a><h1>Tugas LinkList</h1><section class="box"><div>![image.png](attachment:4731e12a-59d1-47a6-98bd-bd34b4f0ffed.png)</div></section><section class="box"><pre><code>class Node:
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
+class UnorderedList:
+    def __init__(self):
+        self.head = None
+
+    def addLast(self, element):
+        new_node = Node(element)
+
+        if not self.head:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+
+    def insertAfterSearch(self, target):
+        current = self.head
+        while current:
+            if current.data == target:
+                new_node = Node(target)
+                current.next, new_node.next = new_node, current.next
+                return
+            current = current.next
+
+    def show(self):
+        current = self.head
+        print(&quot;Head --&gt; &quot;, end=&quot;&quot;)
+        while current:
+            print(current.data, end=&quot; --&gt; &quot;)
+            current = current.next
+        print(&quot;None&quot;)
+
+data = UnorderedList()
+data.addLast(7)
+data.addLast(18)
+data.addLast(6)
+data.show()
+data.insertAfterSearch(18)
+data.show()</code></pre></section><section class="box"><div>![image.png](attachment:778b0ebc-f6f3-407d-aaaa-2fd7ad1911d4.png)</div></section><section class="box"><pre><code>class Node:
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
+class UnorderedList:
+    def __init__(self):
+        self.head = None
+
+    def addLast(self, element):
+        new_node = Node(element)
+        if not self.head:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+
+    def insertIfNotFound(self, target):
+        current = self.head
+        while current:
+            if current.data == target:
+                return
+            if not current.next:
+                current.next = Node(target)
+                return
+            current = current.next
+
+    def show(self):
+        current = self.head
+        print(&quot;Head --&gt; &quot;, end=&quot;&quot;)
+        while current:
+            print(current.data, end=&quot; --&gt; &quot;)
+            current = current.next
+        print(&quot;None&quot;)
+
+data = UnorderedList()
+data.addLast(7)
+data.addLast(10)
+data.addLast(6)
+data.show()
+data.insertIfNotFound(18)
+data.show()</code></pre></section><section class="box"><div>![image.png](attachment:1bf15079-1af9-4219-81cc-4d6dff92d6f8.png)</div></section><section class="box"><pre><code>class Node:
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
+class OrderedList:
+    def __init__(self):
+        self.head = None
+
+    def add(self, value):
+        new_node = Node(value)
+        
+        if not self.head or value &lt; self.head.data:
+            new_node.next = self.head
+            self.head = new_node
+            return
+            
+        current = self.head
+        while current.next and current.next.data &lt; value:
+            current = current.next
+            
+        new_node.next = current.next
+        current.next = new_node
+
+    def insertAfterSearch(self, target):
+        current = self.head
+        while current:
+            if current.data == target:
+                new_node = Node(target)
+                current.next, new_node.next = new_node, current.next
+                return
+            if current.data &gt; target:
+                return
+            current = current.next
+
+    def show(self):
+        current = self.head
+        print(&quot;Head --&gt; &quot;, end=&quot;&quot;)
+        while current:
+            print(current.data, end=&quot; --&gt; &quot;)
+            current = current.next
+        print(&quot;None&quot;)
+
+data = OrderedList()
+data.add(6)
+data.add(7)
+data.add(18)
+data.show()
+data.insertAfterSearch(18)
+data.show()</code></pre></section><section class="box"><pre><code>class Node:
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
+class OrderedList:
+    def __init__(self):
+        self.head = None
+
+    def add(self, value):
+        new_node = Node(value)
+        if not self.head or value &lt; self.head.data:
+            new_node.next = self.head
+            self.head = new_node
+            return
+        current = self.head
+        while current.next and current.next.data &lt; value:
+            current = current.next
+        current.next, new_node.next = new_node, current.next
+
+    def insertBeforeGreater(self, target):
+        new_node = Node(target)
+        if not self.head or target &lt; self.head.data:
+            new_node.next = self.head
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            if current.next.data &gt; target:
+                current.next, new_node.next = new_node, current.next
+                return
+            if current.next.data == target:
+                return
+            current = current.next
+        current.next = new_node
+
+    def show(self):
+        current = self.head
+        print(&quot;Head --&gt; &quot;, end=&quot;&quot;)
+        while current:
+            print(current.data, end=&quot; --&gt; &quot;)
+            current = current.next
+        print(&quot;None&quot;)
+
+data = OrderedList()
+data.add(6)
+data.add(7)
+data.add(20)
+print(&quot;Sebelum :&quot;)
+data.show()
+data.insertBeforeGreater(18)
+print(&quot;Sesudah :&quot;)
+data.show()</code></pre></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

@@ -1,0 +1,113 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tugas Sorting</title><link rel="stylesheet" href="../style.css"></head><body><header class="topbar"><div class="container nav"><a class="brand" href="../index.html">Struktur Data</a><nav class="menu"><a href="../index.html">Home</a><a href="../tugas.html">Materi</a><a href="../tugas.html">Tugas</a></nav></div></header><main class="container article"><a class="back" href="../tugas.html">← Kembali ke Tugas</a><h1>Tugas Sorting</h1><section class="box"><div># File 2 — Sorting<br><br>Notebook ini mengukur waktu pengurutan data menggunakan beberapa algoritma sorting secara ascending.<br><br>Algoritma yang digunakan:<br><br>1. Bubble Sort<br>2. Selection Sort<br>3. Insertion Sort<br>4. Merge Sort<br>5. Quick Sort<br><br>Jumlah data yang diuji:<br><br>- 100 data<br>- 500 data</div></section><section class="box"><pre><code>import random
+import time
+import pandas as pd</code></pre></section><section class="box"><div>## Generate Data Acak</div></section><section class="box"><pre><code>data_100 = random.sample(range(1, 1000), 100)
+data_500 = random.sample(range(1, 5000), 500)
+
+print(&quot;Contoh 10 data pertama dari data 100:&quot;, data_100[:10])
+print(&quot;Contoh 10 data pertama dari data 500:&quot;, data_500[:10])</code></pre></section><section class="box"><div>## Fungsi Bubble Sort</div></section><section class="box"><pre><code>def bubble_sort(arr):
+    a = arr.copy()
+    n = len(a)
+
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+
+    return a</code></pre></section><section class="box"><div>## Fungsi Selection Sort</div></section><section class="box"><pre><code>def selection_sort(arr):
+    a = arr.copy()
+    n = len(a)
+
+    for i in range(n):
+        min_index = i
+
+        for j in range(i + 1, n):
+            if a[j] &lt; a[min_index]:
+                min_index = j
+
+        a[i], a[min_index] = a[min_index], a[i]
+
+    return a</code></pre></section><section class="box"><div>## Fungsi Insertion Sort</div></section><section class="box"><pre><code>def insertion_sort(arr):
+    a = arr.copy()
+
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+
+        while j &gt;= 0 and a[j] &gt; key:
+            a[j + 1] = a[j]
+            j -= 1
+
+        a[j + 1] = key
+
+    return a</code></pre></section><section class="box"><div>## Fungsi Merge Sort</div></section><section class="box"><pre><code>def merge_sort(arr):
+    a = arr.copy()
+
+    if len(a) &lt;= 1:
+        return a
+
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt; right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result</code></pre></section><section class="box"><div>## Fungsi Quick Sort</div></section><section class="box"><pre><code>def quick_sort(arr):
+    a = arr.copy()
+
+    if len(a) &lt;= 1:
+        return a
+
+    pivot = a[len(a) // 2]
+    left = [x for x in a if x &lt; pivot]
+    middle = [x for x in a if x == pivot]
+    right = [x for x in a if x &gt; pivot]
+
+    return quick_sort(left) + middle + quick_sort(right)</code></pre></section><section class="box"><div>## Fungsi Menghitung Waktu Sorting</div></section><section class="box"><pre><code>def hitung_waktu_sorting(nama_algoritma, fungsi_sorting, data):
+    start = time.time()
+    hasil = fungsi_sorting(data)
+    end = time.time()
+
+    waktu = end - start
+    return waktu, hasil</code></pre></section><section class="box"><div>## Pengujian Waktu untuk 100 dan 500 Data</div></section><section class="box"><pre><code>algoritma_sorting = {
+    &quot;Bubble Sort&quot;: bubble_sort,
+    &quot;Selection Sort&quot;: selection_sort,
+    &quot;Insertion Sort&quot;: insertion_sort,
+    &quot;Merge Sort&quot;: merge_sort,
+    &quot;Quick Sort&quot;: quick_sort
+}
+
+hasil_waktu = []
+
+for nama, fungsi in algoritma_sorting.items():
+    waktu_100, hasil_100 = hitung_waktu_sorting(nama, fungsi, data_100)
+    waktu_500, hasil_500 = hitung_waktu_sorting(nama, fungsi, data_500)
+
+    hasil_waktu.append({
+        &quot;Algoritma&quot;: nama,
+        &quot;Waktu 100 Data&quot;: waktu_100,
+        &quot;Waktu 500 Data&quot;: waktu_500
+    })
+
+tabel_hasil = pd.DataFrame(hasil_waktu)
+tabel_hasil</code></pre></section><section class="box"><div>## Contoh Hasil Sorting Ascending</div></section><section class="box"><pre><code>print(&quot;Data sebelum diurutkan:&quot;)
+print(data_100[:20])
+
+print(&quot;Data setelah diurutkan ascending menggunakan Quick Sort:&quot;)
+print(quick_sort(data_100)[:20])</code></pre></section><section class="box"><div>## Kesimpulan<br><br>Berdasarkan pengujian waktu sorting:<br><br>1. Bubble Sort biasanya membutuhkan waktu lebih lama karena melakukan banyak perbandingan dan pertukaran data.<br>2. Selection Sort juga cukup lambat karena tetap mencari nilai minimum pada setiap proses.<br>3. Insertion Sort cukup baik untuk data kecil, tetapi kurang efisien untuk data besar.<br>4. Merge Sort lebih cepat karena menggunakan metode divide and conquer.<br>5. Quick Sort biasanya menjadi salah satu algoritma tercepat karena membagi data berdasarkan pivot.<br><br>Semakin banyak jumlah data, maka waktu proses sorting juga semakin meningkat.</div></section></main><footer class="footer"><div class="container">Website Struktur Data</div></footer></body></html>

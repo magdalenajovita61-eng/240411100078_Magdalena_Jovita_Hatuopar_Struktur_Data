@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hashing</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="../index.html">Struktur Data</a>
+        <nav class="menu">
+          <a href="../index.html">Home</a><a href="../materi.html">Materi</a
+          ><a href="../tugas.html">Tugas</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container article">
+      <a class="back" href="../materi.html">← Kembali ke Materi</a>
+      <h1>Hashing</h1>
+      <section class="box">
+        <h2>Hashing</h2>
+        <p>
+          <b>Hashing</b> adalah teknik menyimpan data ke dalam tabel berdasarkan
+          nilai hash. Dengan hashing, pencarian data bisa lebih cepat karena
+          data diarahkan langsung ke slot tertentu.
+        </p>
+        <h3>Istilah Dasar</h3>
+        <ul>
+          <li><b>Hash Table</b>: tempat penyimpanan data.</li>
+          <li><b>Slot</b>: posisi index pada hash table.</li>
+          <li>
+            <b>Hash Function</b>: fungsi yang menentukan data masuk ke slot
+            mana.
+          </li>
+          <li>
+            <b>Collision</b>: kondisi ketika dua data menghasilkan index yang
+            sama.
+          </li>
+        </ul>
+        <h3>Remainder Function</h3>
+        <p>
+          Salah satu fungsi hash sederhana adalah remainder function, yaitu data
+          dimodulus dengan ukuran tabel.
+        </p>
+        <pre><code>def remainderFunction(data, num):
+    return data % num
+
+def createHashTable(num):
+    temp = []
+    for i in range(num):
+        temp.append(&#x27;none&#x27;)
+    return temp
+
+def putData(data, table):
+    for i in range(len(data)):
+        ind = remainderFunction(data[i], len(table))
+        table[ind] = data[i]
+    return table
+
+def searchHash(data, table):
+    hasVal = remainderFunction(data, len(table))
+    if data == table[hasVal]:
+        return True
+    return False
+
+a = [54, 93, 17, 77, 31]
+hashTable = createHashTable(11)
+hashTable = putData(a, hashTable)
+print(hashTable)
+print(searchHash(93, hashTable))</code></pre>
+        <h3>Hashing dengan Class</h3>
+        <pre><code>class Hash:
+    def __init__(self):
+        self.panjang = 10
+        self.table = [None for i in range(self.panjang)]
+
+    def hashFunction(self, data):
+        return data % self.panjang
+
+    def appendTable(self, data):
+        for i in range(len(data)):
+            idx = self.hashFunction(data[i])
+            self.table[idx] = data[i]
+
+    def searchHash(self, target):
+        idx = self.hashFunction(target)
+        return self.table[idx] == target
+
+varHash = Hash()
+data = [1, 2, 3, 4, 5, 6, 7, 10, 20]
+varHash.appendTable(data)
+print(varHash.table)
+print(varHash.searchHash(20))</code></pre>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">Website Struktur Data</div>
+    </footer>
+  </body>
+</html>
